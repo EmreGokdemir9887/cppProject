@@ -38,6 +38,14 @@ public:
         }
     }
 
+    LinkedList<T> & operator=(const LinkedList<T> & other) {
+        LinkedList<T> copy(other);
+        std::swap(head, copy.head);
+        std::swap(tail, copy.tail);
+        std::swap(count, copy.count);
+        return *this;
+    }
+
     ~LinkedList() {
         int i = 0;
         while(i < count) {
