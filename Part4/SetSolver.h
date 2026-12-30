@@ -273,10 +273,13 @@ int ReturnValue(size_t row, size_t col)
     return board[row][col].value;
 }
     
-void Solve()
+bool Solve()
 {
-    search();
+    if(!search()) {
+        return false;
+    }
     writeSolvedValues();
+    return true;
 }
     
     
